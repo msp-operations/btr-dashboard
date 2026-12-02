@@ -910,4 +910,34 @@ window.BTR_PROJECTS = [
     note: "Subspecialisation: particle physics. Available in both the September and February cohorts.",
     dateAdded: "2026-11"
   },
+  {
+    title: "Diverse BTR Possibilities in Chemical Ecology for Biologists and Chemists",
+    supervisor: "Dr. John Sloggett",
+    institution: "Maastricht Science Programme — FSE",
+    location: "Maastricht",
+    email: "j.sloggett@maastrichtuniversity.nl",
+    disciplines: ["Chemistry","Ecology & Fieldwork","Other"],
+    types: ["Lab"],
+    description: "Projects on the chemical defences of ladybirds, from behaviour and ecological interactions to purely chemical analyses and the synthesis of alkaloids.",
+    background: "I have a diversity of potential BTRs in chemical ecology and communication, extending from those primarily focused on behaviour and ecological interactions to those which involve exclusively chemical analyses. Chemists should not be frightened of the ecology nor ecologists of the chemistry! This work is mainly lab based although fieldwork may be possible. Most of the work involves the chemical defences of ladybirds. This includes studies on interactions with diverse natural enemies (previous studies have focused on spiders, frogs, parasitoids and fungal pathogens), intraguild predation (when ladybird species prey on each other), toxicological effects and resistance, sexual selection and invasive species. I also have (with chemistry colleagues) some more chemistry orientated projects on identifying the alkaloids used to defend ladybird species that have not yet been investigated and on synthesis of alkaloid molecules.",
+    methods: "Chemical analyses, behavioural and ecological experiments, entomology",
+    note: "Subspecialisations: animals, chemical defence, chemical ecology, entomology, zoology. Available in both the September and February cohorts.",
+    dateAdded: "2026-11"
+  },
+  {
+    title: "Human Effects on Animal Populations and Biodiversity Conservation",
+    supervisor: "Dr. John Sloggett",
+    institution: "Maastricht Science Programme — FSE",
+    location: "Maastricht",
+    email: "j.sloggett@maastrichtuniversity.nl",
+    disciplines: ["Ecology & Fieldwork","Other"],
+    types: ["Lab","Data Analysis"],
+    description: "Projects on how humans affect animal populations and the conservation of (mainly invertebrate) biodiversity, with ladybird beetles and flatworms as models.",
+    background: "BTR projects are available on the effects of humans on animal populations and issues related to conservation of (mainly invertebrate) biodiversity. These subjects overlap with my work on chemical ecology and especially ecophysiology and include work on habitat selection, invasive species, pollution, urbanisation and climate change. Much of the work is laboratory based but there is also potential for fieldwork and work with publicly available datasets. The work is focused on ladybird beetles and flatworms as models, with a small amount of work on amphibians.",
+    details: ["Habitat selection","Invasive species","Pollution","Urbanisation","Climate change"],
+    methods: "Laboratory work, fieldwork, analysis of publicly available datasets",
+    note: "Subspecialisations: animals, biodiversity, conservation, ecophysiology, environment. Available in both the September and February cohorts.",
+    references: ["Sloggett, J. J. (2012). Harmonia axyridis invasions: Deducing evolutionary cause and consequences. Entomological Science, 15, 261–273. https://doi.org/10.1111/j.1479-8298.2012.00519.x","Sloggett, J. J. & Zeilstra, I. (2020). Geographic variation in the habitat preference of a scarce predatory insect: evolutionary and conservation perspectives. Ecological Entomology, 45, 386–395. https://doi.org/10.1111/een.12847","Sloggett, J. J. (2021). Aphidophagous ladybirds (Coleoptera: Coccinellidae) and climate change: a review. Insect Conservation and Diversity, 14, 709–722. https://doi.org/10.1111/icad.12527"],
+    dateAdded: "2026-11"
+  },
 ];
