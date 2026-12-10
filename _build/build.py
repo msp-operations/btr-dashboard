@@ -196,14 +196,28 @@ def guide(name):
 def before_you_start():
     name = "before-you-start"
     meta, frag = load(name)
-    side = ('<div class="box"><h3>Request to Start deadlines</h3><ul class="datelist" data-rts><li>See step 4 below.</li></ul>'
-            '<p style="margin:12px 0 0"><a href="#request-to-start">How to submit the Request to Start</a></p></div>'
-            '<div class="box tint"><h3>Looking for a project?</h3><p>Projects offered by MSP supervisors and partner institutions.</p>'
-            '<a class="btn ghost" href="browse-projects.html">Browse projects</a></div>'
-            + onpage(frag))
+    # The five steps form the journey (site.js shows one step at a time and the chosen path);
+    # the reference sections (general information, FAQ, contact) follow under it.
+    first = frag.index('<section class="step"')
+    last = frag.index("</section>", frag.index('id="what-next"')) + len("</section>")
+    before, steps, after = frag[:first], frag[first:last], frag[last:]
+    labels = re.findall(r'<section class="step" data-label="([^"]+)" data-step="(\d)" id="([^"]+)"', steps)
+    stepper = "".join(f'<li><a href="#{sid}"><b>{n}</b><span>{e(lab)}</span></a></li>' for lab, n, sid in labels)
+    journey = (f'<div class="journey" id="journey"><ol class="stepper" aria-label="Your steps">{stepper}</ol>'
+               f'<div class="steps-body">{steps}</div></div>')
+    intro = ('<p class="journey-intro">Work through the five steps below. Your answers are only saved in this browser. '
+             'New to the BTR? Read the <a href="#general-info">General BTR information</a> first.</p>')
+    frag = intro + journey + before + after
+    side = ('<div class="box" data-journey-summary><h3>Your path</h3>'
+            '<ol class="pathlist">' + "".join(f'<li><a href="#{sid}">{e(lab)}</a></li>' for lab, n, sid in labels) + "</ol></div>"
+            '<div class="box"><h3>Request to Start deadlines</h3><ul class="datelist" data-rts><li>See step 4.</li></ul></div>'
+            '<div class="box tint"><h3>Also on this page</h3><ul class="onpage">'
+            '<li><a href="#general-info">General BTR information</a></li><li><a href="#faq">Frequently Asked Questions</a></li>'
+            '<li><a href="#contact-support">Contact &amp; Support</a></li></ul>'
+            '<p style="margin:12px 0 0"><a href="browse-projects.html">Browse projects</a></p></div>')
     body = (pagehead(meta["title"], meta.get("lede", ""))
-            + f'<main id="main" class="wrap layout"><article class="content">{frag}</article><aside class="side">{side}</aside></main>')
-    write(name, page(name, body, tab=name))
+            + f'<main id="main" class="wrap layout journeypage"><article class="content">{frag}</article><aside class="side">{side}</aside></main>')
+    write(name, page(name, body, tab=name, scripts='<script src="journey.js"></script>\n'))
 
 
 def supervisor_guide(name):

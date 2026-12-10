@@ -117,16 +117,16 @@
 <p>The Internal Advisor grades the Proposal and the Written Thesis with your Research Supervisor, and the Video with the Second Assessor (a peer)</p>
 </div>
 </div>
-</section><section id="eligibility">
+</section><section class="step" data-label="Check Eligibility" data-step="1" id="eligibility">
 <h2>Step 1: Check Your Eligibility</h2>
-<h3>How many ECTS credits do you have?</h3>
+<fieldset class="choices" data-choice="ects"><legend>How many ECTS credits do you have?</legend><label class="choice"><input name="ects" type="radio" value="150plus"/><b>150+ ECTS</b><span>I have completed 150 or more credits</span></label><label class="choice"><input name="ects" type="radio" value="145-149"/><b>145-149 ECTS</b><span>I have between 145 and 149 credits</span></label><label class="choice"><input name="ects" type="radio" value="below145"/><b>Below 145 ECTS</b><span>I have fewer than 145 credits</span></label></fieldset>
 <p>A student needs at least 145 ECTS, of which maximally 12.5 ECTS and a Project Period may be under grading.</p>
 <p><strong>Important:</strong> Make sure to discuss your BTR plans during your academic advising sessions.</p>
-<h3 id="elig-150plus">150+ ECTS: I have completed 150 or more credits</h3>
+<div class="path" data-path="150plus" id="elig-150plus"><h3 class="path-title">150+ ECTS: I have completed 150 or more credits</h3>
 <div class="note">
 <strong class="lead"> You're eligible to start!</strong> No additional module needed. You can proceed directly to finding a Research Supervisor.
                     </div>
-<h3 id="elig-145-149">145-149 ECTS: I have between 145 and 149 credits</h3>
+</div><div class="path" data-path="145-149" id="elig-145-149"><h3 class="path-title">145-149 ECTS: I have between 145 and 149 credits</h3>
 <div class="note">
 <strong class="lead"> You're eligible to start</strong>, but you <strong>must take an additional module</strong> to graduate on time.
                     </div>
@@ -157,7 +157,7 @@
 <p>Once BTR is approved, YOU must withdraw yourself from backup course (or it will appear as FAIL on transcript)</p>
 </li></ol>
 <a class="btn" href="https://intranet.maastrichtuniversity.nl/en/msp-students/forms-and-downloads/forms/additional-module" rel="noopener noreferrer" target="_blank">Apply for Additional Module</a>
-<h3 id="elig-below145">Below 145 ECTS: I have fewer than 145 credits</h3>
+</div><div class="path" data-path="below145" id="elig-below145"><h3 class="path-title">Below 145 ECTS: I have fewer than 145 credits</h3>
 <div class="note rule">
 <strong class="lead"> Below 145 ECTS? It depends on whether credits are under grading</strong>
 </div>
@@ -174,7 +174,7 @@
 <p>If the office supports your request, you then need final approval from the Board of Examiners before you can start</p>
 </li></ol>
 <a class="btn" href="mailto:msp-btr@maastrichtuniversity.nl">Email the BTR Office</a>
-</section><section id="finding-supervisor">
+</div></section><section class="step" data-label="Find Supervisor" data-step="2" id="finding-supervisor">
 <h2>Step 2: Finding Your Research Supervisor</h2>
 <div class="note rule">
 <strong class="lead"> Your Responsibility:</strong> Finding a BTR project is your own responsibility. The BTR Office cannot directly assist individuals in finding projects to ensure an equal playing field for all students. You must proactively reach out to relevant institutions, research groups, and potential supervisors in your field of interest to explore available opportunities.
@@ -191,7 +191,7 @@
 <strong class="lead"> Browse Available Projects:</strong> The BTR Office maintains a list of projects that supervisors have posted. While finding a project is your responsibility, this can be a helpful starting point.
     </div>
 <a class="btn ghost" href="browse-projects.html">Browse Potential Projects</a>
-</section><section id="location">
+</section><section class="step" data-label="External Agreement (if needed)" data-step="3" id="location">
 <h2>Step 3: Where Will You Do Your BTR?</h2>
 <div class="note">
 <strong class="lead">Important Distinction:</strong><br/>
@@ -199,48 +199,48 @@
 <strong>UM Partners include:</strong> MUMC+, Chemelot, UCV, Brightlands (incl. Venlo), AMIBM, M4I, SRAL, other UM faculties (FHML, FASoS, SBE, FPN, Law)<br/><br/>
                 If you're going to a <strong>different institution or university</strong>, this is considered <strong>external</strong>.
             </div>
-<h3>Choose Your BTR Location Type:</h3>
-<h3 id="loc-external">External BTR: Outside UM partner institutions</h3>
+<fieldset class="choices" data-choice="place"><legend>Choose Your BTR Location Type:</legend><label class="choice"><input name="place" type="radio" value="external"/><b>External BTR</b><span>Outside UM partner institutions</span></label><label class="choice"><input name="place" type="radio" value="internal"/><b>Internal BTR</b><span>MSP or UM partner institutions</span></label></fieldset>
+<div class="path" data-path="external" id="loc-external"><h3 class="path-title">External BTR: Outside UM partner institutions</h3>
 <h3>External BTR Requirements</h3>
 <ol class="steps"><li>
 <h4>Complete External Agreement</h4>
 <p>Download and fill out the Internship Agreement form</p>
 <a class="btn ghost" href="https://canvas.maastrichtuniversity.nl/courses/3711/files/4651768?module_item_id=785321" rel="noopener noreferrer" target="_blank">Download External Agreement Form</a>
 </li></ol>
-<div class="acc">
-<details><summary>How to Fill Out the External Agreement</summary>
+
+<div class="formguide" id="external-agreement"><h3>How to Fill Out the External Agreement</h3>
 <h4>Section 1: University</h4>
-<ul class="check">
-<li><strong>Institution:</strong> Maastricht University</li>
-<li><strong>Faculty/Department:</strong> Faculty of Science and Engineering / Maastricht Science Programme</li>
-<li><strong>Address:</strong> Paul-Henri Spaaklaan 1, 6229 EN, Maastricht</li>
-<li><strong>Telephone Number:</strong> +31 43 38 85 190</li>
-<li><strong>Email:</strong> msp-btr@maastrichtuniversity.nl</li>
+<ul class="fields">
+<li data-copy="Maastricht University"><strong class="field">Institution:</strong> <span class="val">Maastricht University</span></li>
+<li data-copy="Faculty of Science and Engineering / Maastricht Science Programme"><strong class="field">Faculty/Department:</strong> <span class="val">Faculty of Science and Engineering / Maastricht Science Programme</span></li>
+<li data-copy="Paul-Henri Spaaklaan 1, 6229 EN, Maastricht"><strong class="field">Address:</strong> <span class="val">Paul-Henri Spaaklaan 1, 6229 EN, Maastricht</span></li>
+<li data-copy="+31 43 38 85 190"><strong class="field">Telephone Number:</strong> <span class="val">+31 43 38 85 190</span></li>
+<li data-copy="msp-btr@maastrichtuniversity.nl"><strong class="field">Email:</strong> <span class="val">msp-btr@maastrichtuniversity.nl</span></li>
 </ul>
 <h4>Section 2: Internship Host</h4>
-<ul class="check">
-<li><strong>Internship Host:</strong> Add the name of the host institution</li>
-<li><strong>Telephone Number:</strong> If applicable, add a telephone number of a relevant office of the host institution (HR department, International Relations Office, etc.)</li>
-<li><strong>Email:</strong> Add an email of a relevant office of your host institution</li>
+<ul class="fields">
+<li><strong class="field">Internship Host:</strong> <span class="val">Add the name of the host institution</span></li>
+<li><strong class="field">Telephone Number:</strong> <span class="val">If applicable, add a telephone number of a relevant office of the host institution (HR department, International Relations Office, etc.)</span></li>
+<li><strong class="field">Email:</strong> <span class="val">Add an email of a relevant office of your host institution</span></li>
 </ul>
 <h4>Section 3: Intern</h4>
 <ul class="check">
 <li>Add your own information to both intern sections (including the intern section under "Details of Internship")</li>
 </ul>
 <h4>Section 4: Details of Internship Agreement</h4>
-<ul class="check">
-<li><strong>Non EU/EEA Student:</strong> If you are a non EU/EEA student, you can fill in your V-number here. You should be able to find your V-number in the IND approval letter or resident permit card.</li>
-<li><strong>Study Programme:</strong> Underline or Bold out "Bachelor"</li>
-<li><strong>University Mentor:</strong> Enter the relevant information from your academic advisor who in this scenario is considered your University Mentor</li>
-<li><strong>Internship Supervisor:</strong> Fill out all the relevant information about your Research Supervisor</li>
-<li><strong>Student Counsellor:</strong> Pavel Anikin (Email: pavel.anikin@maastrichtuniversity.nl; Phone number: +31433882524)</li>
-<li><strong>Project:</strong> Fill out the relevant information about your provisional thesis topic</li>
-<li><strong>Internship Period:</strong> <strong>February 2027:</strong> 25/01/2027 – 30/06/2027 | <strong>September 2026:</strong> 31/08/2026 – 29/01/2027</li>
-<li><strong>Internship Location:</strong> Location of your host university/institution</li>
-<li><strong>Course Code:</strong> BTR3000</li>
-<li><strong>Number of ECTS:</strong> 30 ECTS</li>
-<li><strong>Internship Pay:</strong> leave blank</li>
-<li><strong>Expense allowance:</strong> leave blank</li>
+<ul class="fields">
+<li><strong class="field">Non EU/EEA Student:</strong> <span class="val">If you are a non EU/EEA student, you can fill in your V-number here. You should be able to find your V-number in the IND approval letter or resident permit card.</span></li>
+<li><strong class="field">Study Programme:</strong> <span class="val">Underline or Bold out "Bachelor"</span></li>
+<li><strong class="field">University Mentor:</strong> <span class="val">Enter the relevant information from your academic advisor who in this scenario is considered your University Mentor</span></li>
+<li><strong class="field">Internship Supervisor:</strong> <span class="val">Fill out all the relevant information about your Research Supervisor</span></li>
+<li><strong class="field">Student Counsellor:</strong> <span class="val">Pavel Anikin (Email: pavel.anikin@maastrichtuniversity.nl; Phone number: +31433882524)</span></li>
+<li><strong class="field">Project:</strong> <span class="val">Fill out the relevant information about your provisional thesis topic</span></li>
+<li><strong class="field">Internship Period:</strong> <span class="val"><strong>February 2027:</strong> 25/01/2027 – 30/06/2027 | <strong>September 2026:</strong> 31/08/2026 – 29/01/2027</span></li>
+<li><strong class="field">Internship Location:</strong> <span class="val">Location of your host university/institution</span></li>
+<li data-copy="BTR3000"><strong class="field">Course Code:</strong> <span class="val">BTR3000</span></li>
+<li data-copy="30 ECTS"><strong class="field">Number of ECTS:</strong> <span class="val">30 ECTS</span></li>
+<li><strong class="field">Internship Pay:</strong> <span class="val">leave blank</span></li>
+<li><strong class="field">Expense allowance:</strong> <span class="val">leave blank</span></li>
 </ul>
 <div class="note">
 <strong class="lead">Note:</strong> There is no financial compensation from MSP regarding BTR projects
@@ -253,8 +253,8 @@
 <div class="note rule">
 <strong class="lead"> Don't forget the signatures on page 4 and 13 of the external (internship) agreement!</strong>
 </div>
-</details>
 </div>
+
 <ol class="steps"><li>
 <h4>Obtain Signatures</h4>
 <ul class="check">
@@ -281,13 +281,13 @@
 <h4> Additional Resources:</h4>
 <a class="btn ghost" href="https://canvas.maastrichtuniversity.nl/courses/3711/files/5602357?module_item_id=924550" rel="noopener noreferrer" target="_blank">Doing Your Thesis Abroad Handbook</a>
 <a class="btn ghost" href="mailto:fse-iro@maastrichtuniversity.nl">Contact IRO for Support</a>
-<h3 id="loc-internal">Internal BTR: MSP or UM partner institutions</h3>
+</div><div class="path" data-path="internal" id="loc-internal"><h3 class="path-title">Internal BTR: MSP or UM partner institutions</h3>
 <div class="note">
 <strong class="lead"> You're doing your BTR at MSP or a UM partner institution.</strong><br/><br/>
                         Great! You can skip the external agreement and move straight to submitting your Request to Start.
                     </div>
 <a class="btn" href="#request-to-start">Jump to Request to Start Section</a>
-</section><section id="request-to-start">
+</div></section><section class="step" data-label="Request to Start" data-step="4" id="request-to-start">
 <h2>Step 4: Submit Your Request to Start</h2>
 <p>Once you have your supervisor and topic confirmed, it's time to officially request to start your BTR.</p>
 <div class="note">
@@ -358,7 +358,7 @@ July 16, 2027
 </div>
 </div>
 </ul></div>
-</section><section id="what-next">
+</section><section class="step" data-label="Begin BTR" data-step="5" id="what-next">
 <h2>Step 5: What Happens Next?</h2>
 <p>After you submit your Request to Start:</p>
 <ol class="steps"><li>
@@ -381,7 +381,7 @@ July 16, 2027
 </li></ol>
 </section><section id="faq">
 <h2>Frequently Asked Questions</h2>
-<div class="acc"> 
+<div class="acc">
 <details><summary>I have 150+ credits but would still like to take an additional module. Is this possible?</summary>
 <p>Generally, you are only allowed to take an additional module alongside the BTR if you require it to fulfill the final graduation requirements (i.e., you have between 145-149 ECTS).</p>
 <p>However, if you would like to do an additional module for other reasons (for example, master's program applications or personal interest), you can still request to do an additional module by submitting the form through the Intranet.</p>
