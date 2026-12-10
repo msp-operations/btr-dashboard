@@ -1,0 +1,149 @@
+<script type="application/json" id="meta">{
+ "title": "Find your bachelor thesis research.",
+ "lede": "Projects offered by MSP supervisors and partner institutions. Filter by discipline, type of work and topic."
+}</script>
+<div><strong>Important:</strong> This catalog only contains projects that supervisors have voluntarily submitted. It is <strong>not</strong> the full set of opportunities. You are still expected to email faculty independently with your own ideas and to explore other research groups within and outside Maastricht University.</div>
+<main>
+<aside class="filters">
+<div class="filter-group">
+<h3>Search</h3>
+<input id="search" placeholder="Title, supervisor, keyword…" type="text"/>
+</div>
+<div class="filter-group">
+<h3>Discipline</h3>
+<div id="disc-filters"></div>
+</div>
+<div class="filter-group">
+<h3>Project type</h3>
+<div id="type-filters"></div>
+</div>
+<button class="clear-btn" id="clear">Clear all filters</button>
+</aside>
+<div>
+<div class="results-header">
+<div class="results-count"><em id="count">0</em> projects</div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">
+<strong>No projects match your filters</strong>
+      Try removing a filter or clearing the search.
+    </div>
+</div>
+</main>
+<div class="modal-overlay" id="overlay" onclick="closeModal()"></div>
+<div aria-modal="true" class="modal" id="modal" role="dialog">
+<div class="modal-head">
+<div>
+<h2 id="m-title"></h2>
+<div class="sup" id="m-sup"></div>
+</div>
+<button aria-label="Close" class="modal-close" onclick="closeModal()">×</button>
+</div>
+<div class="modal-body" id="m-body"></div>
+</div>
+<!--SCRIPT-->
+<script>
+  // ----- ALLOWED FILTER VALUES ---------------------------------------------
+  // These two arrays control which checkboxes appear in the sidebar.
+  // If you ever add a new discipline / type, also add it here AND update
+  // every relevant entry in projects-data.js. They must match exactly.
+  const DISCIPLINES = ["Bioinformatics","Biomedical Sciences","Biotechnology","Chemistry","Computer Science","Ecology & Fieldwork","Materials Science","Neuroscience","Physics","Sustainability","Other"];
+  const TYPES = ["Lab","Data Analysis","Simulation","Modelling"];
+  const projects = window.BTR_PROJECTS || [];
+
+  const state = { search:"", disciplines:new Set(), types:new Set() };
+
+  function buildCheckboxes(containerId, list, stateSet){
+    const c = document.getElementById(containerId);
+    list.forEach(name => {
+      const id = containerId + "-" + name.replace(/\W+/g,"_");
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="checkbox" id="${id}" value="${name}"> ${name}`;
+      c.appendChild(lab);
+      lab.querySelector("input").addEventListener("change", e => {
+        if (e.target.checked) stateSet.add(name); else stateSet.delete(name);
+        render();
+      });
+    });
+  }
+  buildCheckboxes("disc-filters", DISCIPLINES, state.disciplines);
+  buildCheckboxes("type-filters", TYPES, state.types);
+
+  document.getElementById("search").addEventListener("input", e => { state.search = e.target.value.toLowerCase(); render(); });
+  document.getElementById("clear").addEventListener("click", () => {
+    state.search = ""; state.disciplines.clear(); state.types.clear();
+    document.querySelectorAll(".filter-group input[type=checkbox]").forEach(c => c.checked = false);
+    document.getElementById("search").value = "";
+    render();
+  });
+
+  function matches(p){
+    if (state.disciplines.size && !p.disciplines.some(d => state.disciplines.has(d))) return false;
+    if (state.types.size && !(p.types || []).some(t => state.types.has(t))) return false;
+    if (state.search){
+      const hay = (p.title + " " + p.supervisor + " " + (p.description||"") + " " + (p.institution||"") + " " + (p.disciplines||[]).join(" ") + " " + (p.methods||"")).toLowerCase();
+      if (!hay.includes(state.search)) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    const filtered = projects.filter(matches);
+    document.getElementById("count").textContent = filtered.length;
+    document.getElementById("empty").style.display = filtered.length ? "none" : "block";
+    filtered.forEach((p,i) => {
+      const idx = projects.indexOf(p);
+      const card = document.createElement("button");
+      card.className = "card";
+      card.onclick = () => openModal(idx);
+      const discTags = (p.disciplines||[]).map(d => `<span class="tag">${d}</span>`).join("");
+      const typeTags = (p.types||[]).map(t => `<span class="tag type">${t}</span>`).join("");
+      card.innerHTML = `
+        <h3>${p.title}</h3>
+        <div class="sup">${p.supervisor}</div>
+        <p class="desc">${p.description||""}</p>
+        <div class="tags">${discTags}${typeTags}<span class="tag loc">${p.location||""}</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openModal(idx){
+    const p = projects[idx];
+    document.getElementById("m-title").textContent = p.title;
+    document.getElementById("m-sup").textContent = p.supervisor + " · " + (p.institution||"");
+    const tags = [
+      ...(p.disciplines||[]).map(d => `<span class="tag">${d}</span>`),
+      ...(p.types||[]).map(t => `<span class="tag type">${t}</span>`),
+      `<span class="tag loc">${p.location||""}</span>`
+    ].join("");
+    let html = `<div class="tags">${tags}</div>`;
+    if (p.description){ html += `<h4>Overview</h4><p>${p.description}</p>`; }
+    if (p.background){ html += `<h4>Background</h4><p>${p.background}</p>`; }
+    if (p.objectives && p.objectives.length){ html += `<h4>Objectives</h4><ul>${p.objectives.map(d=>`<li>${d}</li>`).join("")}</ul>`; }
+    if (p.details && p.details.length){ html += `<h4>Details</h4><ul>${p.details.map(d=>`<li>${d}</li>`).join("")}</ul>`; }
+    if (p.methods){ html += `<h4>Methods</h4><p>${p.methods}</p>`; }
+    if (p.recommended){ html += `<h4>Recommended background</h4><p>${p.recommended}</p>`; }
+    if (p.note){ html += `<h4>Note</h4><p>${p.note}</p>`; }
+    if (p.references && p.references.length){ html += `<h4>References</h4><ul>${p.references.map(d=>`<li>${d}</li>`).join("")}</ul>`; }
+    html += `<div class="contact-row"><div><strong>Contact:</strong> ${p.supervisor}</div>`;
+    if (p.email) html += `<div><strong>Email:</strong> <a href="mailto:${p.email}">${p.email}</a></div>`;
+    if (p.location) html += `<div><strong>Location:</strong> ${p.location}</div>`;
+    if (p.dateAdded) html += `<div style="color:var(--muted);font-size:12.5px;margin-top:4px">Added ${p.dateAdded}</div>`;
+    html += `</div>`;
+    document.getElementById("m-body").innerHTML = html;
+    document.getElementById("overlay").classList.add("active");
+    document.getElementById("modal").classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(){
+    document.getElementById("overlay").classList.remove("active");
+    document.getElementById("modal").classList.remove("active");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  render();
+</script>

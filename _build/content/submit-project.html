@@ -1,0 +1,328 @@
+<script type="application/json" id="meta">{
+ "title": "Propose a BTR project",
+ "lede": "A short, structured form for research supervisors to share project proposals with Maastricht Science Programme students preparing for their Bachelor Thesis Research."
+}</script>
+<main>
+<div>
+<section class="intro" id="about">
+<h2>About the Bachelor Thesis Research</h2>
+<p>The Bachelor Thesis Research (BTR) is the final academic component of the Maastricht Science Programme: a 30 ECTS, one-semester independent research project carried out under supervision of an experienced researcher. Students join a research group, design and execute their own work, and produce a written thesis and short video presentation.</p>
+<p>Submissions made through this form are forwarded to the BTR office and used to build a curated list of opportunities for students. Listed projects are <em>suggestions</em>: students are always encouraged to also reach out to supervisors with their own ideas.</p>
+<div class="cohorts">
+<div class="cohort">
+
+<div>
+<h4>September Cohort</h4>
+<p>Start of September → 31 January</p>
+</div>
+</div>
+<div class="cohort">
+
+<div>
+<h4>February Cohort</h4>
+<p>Start of February → 30 June</p>
+</div>
+</div>
+</div>
+</section>
+
+<form action="https://formspree.io/f/mreoryay" id="btr-form" method="POST" novalidate="">
+<div class="success" id="success">Thank you — your project has been submitted. The BTR office will be in touch if anything is unclear.</div>
+<div class="error" id="error">Something went wrong. Please check the highlighted fields and try again.</div>
+<fieldset id="submit">
+<legend>
+
+          Supervisor(s)
+        </legend>
+<div id="supervisors">
+<div class="supervisor-row" data-index="0">
+<div class="row-head">
+<span class="role">Primary supervisor</span>
+</div>
+<div class="row">
+<div class="field">
+<label for="name">Full name <span class="req">*</span></label>
+<input id="name" name="name" required="" type="text"/>
+</div>
+<div class="field">
+<label for="email">Email <span class="req">*</span></label>
+<input id="email" name="email" required="" type="email"/>
+</div>
+</div>
+</div>
+</div>
+<button class="add-supervisor" id="add-supervisor" type="button">
+
+          Add another supervisor
+        </button>
+<div class="hint" style="margin-top:8px">Use this if a project has multiple supervisors or co-supervisors (e.g. PhD candidate plus professor).</div>
+<div class="field" style="margin-top:22px">
+<label for="department">Faculty / Department <span class="req">*</span></label>
+<input id="department" name="department" placeholder="e.g. Faculty of Science and Engineering — Department of Physics" required="" type="text"/>
+</div>
+</fieldset>
+<fieldset>
+<legend>
+
+          Classification
+        </legend>
+<div class="row">
+<div class="field">
+<label for="cohort">Preferred cohort <span class="req">*</span></label>
+<select id="cohort" name="cohort" required="">
+<option value="">Select a cohort…</option>
+<option>Both September and February</option>
+<option>September only</option>
+<option>February only</option>
+</select>
+</div>
+</div>
+<div class="field">
+<label>Scientific discipline(s) <span class="req">*</span></label>
+<div class="checks" id="disciplines">
+<label><input name="discipline" type="checkbox" value="Bioinformatics"/> Bioinformatics</label>
+<label><input name="discipline" type="checkbox" value="Biomedical Sciences"/> Biomedical Sciences</label>
+<label><input name="discipline" type="checkbox" value="Biotechnology"/> Biotechnology</label>
+<label><input name="discipline" type="checkbox" value="Chemistry"/> Chemistry</label>
+<label><input name="discipline" type="checkbox" value="Ecology &amp; Fieldwork"/> Ecology &amp; Fieldwork</label>
+<label><input name="discipline" type="checkbox" value="Materials Science"/> Materials Science</label>
+<label><input name="discipline" type="checkbox" value="Neuroscience"/> Neuroscience</label>
+<label><input name="discipline" type="checkbox" value="Physics"/> Physics</label>
+<label><input name="discipline" type="checkbox" value="Sustainability"/> Sustainability</label>
+<label><input name="discipline" type="checkbox" value="Other"/> Other</label>
+</div>
+<div class="hint">Select all that apply — interdisciplinary projects can span multiple disciplines.</div>
+</div>
+<div class="field">
+<label>Project type <span class="req">*</span></label>
+<div class="checks" id="types">
+<label><input name="project_type" type="checkbox" value="Lab"/> Lab</label>
+<label><input name="project_type" type="checkbox" value="Data Analysis"/> Data Analysis</label>
+<label><input name="project_type" type="checkbox" value="Simulation"/> Simulation</label>
+<label><input name="project_type" type="checkbox" value="Modelling"/> Modelling</label>
+</div>
+<div class="hint">Select all that apply.</div>
+</div>
+<div class="field">
+<label for="subspecialization">Sub-specialisation</label>
+<input id="subspecialization" name="subspecialization" placeholder="e.g. quantum optics, organic synthesis, axiomatic systems" type="text"/>
+<div class="hint">Optional. A more specific area within the discipline, used for finer student filtering.</div>
+</div>
+</fieldset>
+<fieldset>
+<legend>
+
+          Project
+        </legend>
+<div class="field">
+<label for="title">Project title <span class="req">*</span></label>
+<input id="title" name="title" required="" type="text"/>
+</div>
+<div class="field">
+<label for="description">Project description <span class="req">*</span></label>
+<textarea id="description" name="description" placeholder="Background, research question, methodology, expected outcomes, and what the student will learn." required=""></textarea>
+<div class="counter" id="counter">0 words · target 200–500</div>
+</div>
+<div class="field">
+<label for="keywords">Keywords</label>
+<input id="keywords" name="keywords" placeholder="e.g. CRISPR, machine learning, protein folding" type="text"/>
+<div class="hint">Comma-separated. 5–10 keywords work best for searchability.</div>
+</div>
+<div class="field">
+<label for="references">Key references</label>
+<textarea id="references" name="references" placeholder="Optional. Relevant papers or background reading (one per line, or formatted as you prefer)." style="min-height:90px"></textarea>
+<div class="hint">Optional.</div>
+</div>
+<div class="field">
+<label for="additional">Additional information</label>
+<textarea id="additional" name="additional" style="min-height:100px"></textarea>
+</div>
+</fieldset>
+<div class="form-footer">
+<span class="note">Submissions are sent to msp-btr@maastrichtuniversity.nl.</span>
+<button type="submit">
+          Submit project
+          
+</button>
+</div>
+</form>
+</div>
+
+<aside>
+<button class="info-card" data-info="good" type="button">
+
+<span class="lbl">What makes a good BTR project</span>
+
+</button>
+<button class="info-card" data-info="glance" type="button">
+
+<span class="lbl">BTR at a glance</span>
+
+</button>
+<button class="info-card" data-info="grading" type="button">
+
+<span class="lbl">Assessment &amp; grading</span>
+
+</button>
+<button class="info-card" data-info="roles" type="button">
+
+<span class="lbl">Roles in a BTR</span>
+
+</button>
+<button class="info-card" data-info="contact" type="button">
+
+<span class="lbl">Contact the BTR office</span>
+
+</button>
+</aside>
+</main>
+<div class="info-overlay" id="info-overlay" onclick="closeInfo()"></div>
+<div aria-modal="true" class="info-modal" id="info-modal" role="dialog">
+<div class="head">
+<span class="ico" id="info-ico"></span>
+<h3 id="info-title"></h3>
+<button aria-label="Close" class="close" onclick="closeInfo()">×</button>
+</div>
+<div class="body" id="info-body"></div>
+</div>
+<!--SCRIPT-->
+<script>
+  const INFO = {
+    good: {
+      title: "What makes a good BTR project",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.39 4.84L20 7.6l-3.8 3.7.9 5.24L12 14l-5.1 2.54.9-5.24L4 7.6l5.61-.76L12 2z"/></svg>',
+      body: '<ul><li>A clear, focused research question feasible in ~5 months</li><li>A realistic methodology with alternative approaches</li><li>Genuine learning opportunities for a bachelor student</li><li>Connection to current scientific literature</li><li>Brief consideration of ethical issues</li></ul>'
+    },
+    glance: {
+      title: "BTR at a glance",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+      body: '<p>30 ECTS · one full semester · independent research under supervision. Students need ≥145 ECTS to start.</p><p><strong>Deliverables:</strong> a research proposal (&lt;2,000 words, ≥15 peer-reviewed citations, due ~4 weeks after start), a written thesis (&lt;15,000 words excluding references) and a 5–7 minute video presentation.</p>'
+    },
+    grading: {
+      title: "Assessment & grading",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
+      body: '<p>Five components, graded on the Dutch 1.0–10.0 scale (pass: weighted average ≥ 5.5):</p><ul><li><strong>Proposal</strong> (15%) — Supervisor + Internal Advisor</li><li><strong>Midpoint practical</strong> (15%) — Supervisor only</li><li><strong>Written thesis</strong> (25%) — Supervisor + Internal Advisor</li><li><strong>Final practical</strong> (35%) — Supervisor only (incl. research group presentation)</li><li><strong>Video</strong> (10%) — Internal Advisor + peer student</li></ul><p>Supervisors grade four of the five components. Feedback on written work is limited to <strong>one draft</strong> of the proposal and <strong>one draft</strong> of the thesis to keep a level playing field. All grading is handled via <strong>Collent</strong>.</p>'
+    },
+    roles: {
+      title: "Roles in a BTR",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      body: '<ul><li><strong>Research Supervisor</strong> — primary point of contact; guides the research and grades the proposal, midpoint practical, thesis and final practical. PhD generally expected.</li><li><strong>Internal Advisor</strong> — MSP/allied staff member appointed by the BTR Coordinator; safeguards academic standards and co-grades the proposal and thesis. Not necessarily a subject expert.</li><li><strong>BTR Coordinator</strong> — Dr. Panos Christakoglou; oversees programme quality and handles special circumstances.</li><li><strong>BTR Administrator</strong> — Gerome Henrion; day-to-day administration and first point of contact.</li></ul><p>If supervisor and advisor grades differ by more than 1.5, the BTR Office asks both to discuss and reach consensus.</p>'
+    },
+    contact: {
+      title: "Contact the BTR office",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>',
+      body: '<p><a href="mailto:msp-btr@maastrichtuniversity.nl">msp-btr@maastrichtuniversity.nl</a><br>Maastricht Science Programme, Maastricht University.</p>'
+    }
+  };
+  function openInfo(key){
+    const i = INFO[key]; if (!i) return;
+    document.getElementById('info-ico').innerHTML = i.icon;
+    document.getElementById('info-title').textContent = i.title;
+    document.getElementById('info-body').innerHTML = i.body;
+    document.getElementById('info-overlay').classList.add('active');
+    document.getElementById('info-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInfo(){
+    document.getElementById('info-overlay').classList.remove('active');
+    document.getElementById('info-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.info-card[data-info]').forEach(c => c.addEventListener('click', () => openInfo(c.dataset.info)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+
+  const desc = document.getElementById('description');
+  const counter = document.getElementById('counter');
+  desc.addEventListener('input', () => {
+    const words = desc.value.trim().split(/\s+/).filter(Boolean).length;
+    counter.textContent = words + ' words · target 200–500';
+    counter.classList.toggle('over', words > 500);
+  });
+
+  // ----- ADDITIONAL SUPERVISORS -------------------------------------------
+  // The first supervisor row is required and uses fixed input names
+  // (name, email) so existing email forwarding keeps working. Extra rows
+  // are added dynamically and submitted as name_2, email_2, name_3, …
+  const supervisors = document.getElementById('supervisors');
+  const addBtn = document.getElementById('add-supervisor');
+  let supCount = 1;
+  addBtn.addEventListener('click', () => {
+    supCount += 1;
+    const idx = supCount;
+    const row = document.createElement('div');
+    row.className = 'supervisor-row';
+    row.dataset.index = idx - 1;
+    row.innerHTML = `
+      <div class="row-head">
+        <span class="role">Co-supervisor ${idx - 1}</span>
+        <button type="button" class="remove-btn" aria-label="Remove this supervisor">Remove</button>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="name_${idx}">Full name <span class="req">*</span></label>
+          <input id="name_${idx}" name="name_${idx}" type="text" required>
+        </div>
+        <div class="field">
+          <label for="email_${idx}">Email <span class="req">*</span></label>
+          <input id="email_${idx}" name="email_${idx}" type="email" required>
+        </div>
+      </div>
+    `;
+    supervisors.appendChild(row);
+    row.querySelector('.remove-btn').addEventListener('click', () => {
+      row.remove();
+      relabelCoSupervisors();
+    });
+    row.querySelector('input').focus();
+  });
+
+  function relabelCoSupervisors(){
+    const rows = supervisors.querySelectorAll('.supervisor-row');
+    rows.forEach((r, i) => {
+      if (i === 0) return;
+      const role = r.querySelector('.role');
+      if (role) role.textContent = 'Co-supervisor ' + i;
+    });
+  }
+
+  const form = document.getElementById('btr-form');
+  const ok = document.getElementById('success');
+  const err = document.getElementById('error');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    ok.style.display = err.style.display = 'none';
+
+    const checkedTypes = form.querySelectorAll('input[name="project_type"]:checked').length;
+    const checkedDisc = form.querySelectorAll('input[name="discipline"]:checked').length;
+    const invalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
+    if (invalid || checkedTypes === 0 || checkedDisc === 0) {
+      if (checkedDisc === 0) err.textContent = 'Please select at least one scientific discipline.';
+      else if (checkedTypes === 0) err.textContent = 'Please select at least one project type.';
+      else {
+        const label = form.querySelector('label[for="' + invalid.id + '"]');
+        const name = label ? label.textContent.replace('*','').trim() : invalid.name || 'a field';
+        err.textContent = 'Please complete: ' + name;
+        invalid.focus();
+      }
+      err.style.display = 'block';
+      window.scrollTo({top: form.offsetTop - 40, behavior:'smooth'});
+      return;
+    }
+
+    try {
+      const res = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}});
+      if (res.ok) {
+        form.reset();
+        counter.textContent = '0 words · target 200–500';
+        supervisors.querySelectorAll('.supervisor-row:not([data-index="0"])').forEach(r => r.remove());
+        supCount = 1;
+        ok.style.display = 'block';
+        window.scrollTo({top: form.offsetTop - 40, behavior:'smooth'});
+      } else { throw new Error('Submission failed'); }
+    } catch (e) {
+      err.textContent = 'Something went wrong sending the form. Please try again or email msp-btr@maastrichtuniversity.nl.';
+      err.style.display = 'block';
+    }
+  });
+</script>
