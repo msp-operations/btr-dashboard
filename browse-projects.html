@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Built by _build/build.py: edit _build/content/browse-projects.html or the template in build.py, then run the build. -->
+<!-- msp-btr.nl: to change the text of this page, scroll down to "THIS PAGE'S OWN PART".
+     The parts above and below it are shared by all pages and come from _build/build.py. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,8 +27,20 @@
 </header>
 <nav class="tabs" aria-label="For students"><div class="wrap"><a href="index.html">Home</a><a href="before-you-start.html">Before you start</a><a href="writing-the-proposal.html">Proposal</a><a href="writing-the-thesis.html">Thesis</a><a href="btr-video.html">Video</a><a href="rubrics.html">Grading</a><a href="timeline-september.html" data-keydates>Key dates</a><a class="tab-s" href="browse-projects.html">Projects</a><a class="tab-s" href="faq.html">FAQ</a></div></nav>
 <div class="banner" id="due-banner" hidden><div class="wrap"></div></div>
-<header class="pagehead"><div class="wrap"><h1>Browse BTR projects</h1><p class="lede">Projects offered by MSP supervisors and partner institutions. Filter by discipline, type of work and topic.</p><div class="note rule" style="max-width:820px;margin-top:20px"><p><strong>Important:</strong> This catalog only contains projects that supervisors have voluntarily submitted. It is <strong>not</strong> the full set of opportunities. You are still expected to email faculty independently with your own ideas and to explore other research groups within and outside Maastricht University.</p></div></div></header><main id="main">
+
+<!-- ===== THIS PAGE'S OWN PART: START =====
+     Everything between this line and the END line belongs to this page only:
+     its title, its text and its side boxes. Edit it here, directly.
+     - Keep the HTML tags (<p>, <li>, <section> ...) and change the words between them.
+     - Dates: do not type them in. They come from btr-cohorts.js (one file for all pages).
+     - Top bar, tabs and footer are the same on every page: change those in _build/build.py.
+     - Look (colours, spacing): site.css.
+     ============================================================== -->
+
+<header class="pagehead"><div class="wrap"><h1>Browse BTR projects</h1><p class="lede">Projects offered by MSP supervisors and partner institutions. Filter by discipline, type of work and topic.</p><div class="note rule" style="max-width:820px;margin-top:20px"><p><strong>Important:</strong> This catalog only contains projects that supervisors have voluntarily submitted. It is <strong>not</strong> the full set of opportunities. You are still expected to email faculty independently with your own ideas and to explore other research groups within and outside Maastricht University.</p></div></div></header>
+<main id="main">
 <div class="wrap catalogue">
+
 <aside class="filters">
 <div class="filter-group">
 <h3>Search</h3>
@@ -42,6 +55,7 @@
 <div id="type-filters"></div>
 </div>
 <button class="clear-btn" id="clear">Clear all filters</button>
+
 </aside>
 <div>
 <div class="results-header">
@@ -65,18 +79,8 @@
 </div>
 <div class="modal-body" id="m-body"></div>
 </div>
+
 </main>
-<footer class="footer">
-  <div class="wrap">
-    <div class="brandf"><img src="assets/seal-white.png" alt="" width="44" height="44"><div><b>Bachelor Thesis Research</b>Maastricht Science Programme<br>Faculty of Science and Engineering<br><a href="mailto:msp-btr@maastrichtuniversity.nl">msp-btr@maastrichtuniversity.nl</a></div></div>
-    <div><h2>Students</h2><ul><li><a href="before-you-start.html">Before you start</a></li><li><a href="browse-projects.html">Browse projects</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rubrics.html">Grading and rubrics</a></li></ul></div>
-    <div><h2>Supervisors</h2><ul><li><a href="supervisor-role.html">Research Supervisor</a></li><li><a href="internal-advisor-role.html">Internal Advisor</a></li><li><a href="submit-project.html">Propose a project</a></li></ul></div>
-    <div><h2>Systems</h2><ul><li><a href="https://collent-fsemsp.maastrichtuniversity.nl/FSE_MSP/Account/Login?ReturnUrl=%2fFSE_MSP%2fHome%2fDashboard" target="_blank" rel="noopener">Collent</a></li><li><a href="https://canvas.maastrichtuniversity.nl/" target="_blank" rel="noopener">Canvas</a></li><li><a href="https://intranet.maastrichtuniversity.nl/en/msp-students" target="_blank" rel="noopener">MSP intranet</a></li></ul></div>
-    <p class="legal">© Maastricht University - Faculty of Science and Engineering</p>
-  </div>
-</footer>
-<script src="btr-cohorts.js"></script>
-<script src="site.js"></script>
 <script src="projects-data.js"></script>
 <script>
   // ----- ALLOWED FILTER VALUES ---------------------------------------------
@@ -183,5 +187,18 @@
 
   render();
 </script>
+
+<!-- ===== THIS PAGE'S OWN PART: END ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="brandf"><img src="assets/seal-white.png" alt="" width="44" height="44"><div><b>Bachelor Thesis Research</b>Maastricht Science Programme<br>Faculty of Science and Engineering<br><a href="mailto:msp-btr@maastrichtuniversity.nl">msp-btr@maastrichtuniversity.nl</a></div></div>
+    <div><h2>Students</h2><ul><li><a href="before-you-start.html">Before you start</a></li><li><a href="browse-projects.html">Browse projects</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rubrics.html">Grading and rubrics</a></li></ul></div>
+    <div><h2>Supervisors</h2><ul><li><a href="supervisor-role.html">Research Supervisor</a></li><li><a href="internal-advisor-role.html">Internal Advisor</a></li><li><a href="submit-project.html">Propose a project</a></li></ul></div>
+    <div><h2>Systems</h2><ul><li><a href="https://collent-fsemsp.maastrichtuniversity.nl/FSE_MSP/Account/Login?ReturnUrl=%2fFSE_MSP%2fHome%2fDashboard" target="_blank" rel="noopener">Collent</a></li><li><a href="https://canvas.maastrichtuniversity.nl/" target="_blank" rel="noopener">Canvas</a></li><li><a href="https://intranet.maastrichtuniversity.nl/en/msp-students" target="_blank" rel="noopener">MSP intranet</a></li></ul></div>
+    <p class="legal">© Maastricht University - Faculty of Science and Engineering</p>
+  </div>
+</footer>
+<script src="btr-cohorts.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Built by _build/build.py: edit _build/content/submit-project.html or the template in build.py, then run the build. -->
+<!-- msp-btr.nl: to change the text of this page, scroll down to "THIS PAGE'S OWN PART".
+     The parts above and below it are shared by all pages and come from _build/build.py. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -25,8 +26,20 @@
   </div>
 </header>
 <nav class="tabs" aria-label="For supervisors and internal advisors"><div class="wrap"><a href="supervisors.html">Overview</a><a href="supervisor-btr-overview.html">What is the BTR?</a><a href="supervisor-role.html">Research Supervisor</a><a href="internal-advisor-role.html">Internal Advisor</a><a href="submit-project.html" aria-current="page">Propose a project</a></div></nav>
-<header class="pagehead"><div class="wrap"><p class="crumbs"><a href="supervisors.html">For supervisors</a><span>›</span>Propose a BTR project</p><h1>Propose a BTR project</h1><p class="lede">A short, structured form for research supervisors to share project proposals with Maastricht Science Programme students preparing for their Bachelor Thesis Research.</p><div class="actions"><a class="btn" href="#submit">Start submission</a></div></div></header><main id="main" class="wrap layout formpage">
+
+<!-- ===== THIS PAGE'S OWN PART: START =====
+     Everything between this line and the END line belongs to this page only:
+     its title, its text and its side boxes. Edit it here, directly.
+     - Keep the HTML tags (<p>, <li>, <section> ...) and change the words between them.
+     - Dates: do not type them in. They come from btr-cohorts.js (one file for all pages).
+     - Top bar, tabs and footer are the same on every page: change those in _build/build.py.
+     - Look (colours, spacing): site.css.
+     ============================================================== -->
+
+<header class="pagehead"><div class="wrap"><p class="crumbs"><a href="supervisors.html">For supervisors</a><span>›</span>Propose a BTR project</p><h1>Propose a BTR project</h1><p class="lede">A short, structured form for research supervisors to share project proposals with Maastricht Science Programme students preparing for their Bachelor Thesis Research.</p><div class="actions"><a class="btn" href="#submit">Start submission</a></div></div></header>
+<main id="main" class="wrap layout formpage">
 <div>
+
 <section class="intro" id="about">
 <h2>About the Bachelor Thesis Research</h2>
 <p>The Bachelor Thesis Research (BTR) is the final academic component of the Maastricht Science Programme: a 30 ECTS, one-semester independent research project carried out under supervision of an experienced researcher. Students join a research group, design and execute their own work, and produce a written thesis and short video presentation.</p>
@@ -171,7 +184,8 @@
 </form>
 </div>
 
-<aside class="side"><div class="box"><h3>Information for supervisors</h3>
+<aside class="side">
+<div class="box"><h3>Information for supervisors</h3>
 <button class="info-card" data-info="good" type="button">
 
 <span class="lbl">What makes a good BTR project</span>
@@ -197,7 +211,9 @@
 <span class="lbl">Contact the BTR office</span>
 
 </button>
-</div></aside>
+</div>
+</aside>
+
 </main>
 <div class="info-overlay" id="info-overlay" onclick="closeInfo()"></div>
 <div aria-modal="true" class="info-modal" id="info-modal" role="dialog">
@@ -209,17 +225,6 @@
 <div class="body" id="info-body"></div>
 </div>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="brandf"><img src="assets/seal-white.png" alt="" width="44" height="44"><div><b>Bachelor Thesis Research</b>Maastricht Science Programme<br>Faculty of Science and Engineering<br><a href="mailto:msp-btr@maastrichtuniversity.nl">msp-btr@maastrichtuniversity.nl</a></div></div>
-    <div><h2>Students</h2><ul><li><a href="before-you-start.html">Before you start</a></li><li><a href="browse-projects.html">Browse projects</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rubrics.html">Grading and rubrics</a></li></ul></div>
-    <div><h2>Supervisors</h2><ul><li><a href="supervisor-role.html">Research Supervisor</a></li><li><a href="internal-advisor-role.html">Internal Advisor</a></li><li><a href="submit-project.html">Propose a project</a></li></ul></div>
-    <div><h2>Systems</h2><ul><li><a href="https://collent-fsemsp.maastrichtuniversity.nl/FSE_MSP/Account/Login?ReturnUrl=%2fFSE_MSP%2fHome%2fDashboard" target="_blank" rel="noopener">Collent</a></li><li><a href="https://canvas.maastrichtuniversity.nl/" target="_blank" rel="noopener">Canvas</a></li><li><a href="https://intranet.maastrichtuniversity.nl/en/msp-students" target="_blank" rel="noopener">MSP intranet</a></li></ul></div>
-    <p class="legal">© Maastricht University - Faculty of Science and Engineering</p>
-  </div>
-</footer>
-<script src="btr-cohorts.js"></script>
-<script src="site.js"></script>
 <script>
   const INFO = {
     good: {
@@ -360,5 +365,18 @@
     }
   });
 </script>
+
+<!-- ===== THIS PAGE'S OWN PART: END ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="brandf"><img src="assets/seal-white.png" alt="" width="44" height="44"><div><b>Bachelor Thesis Research</b>Maastricht Science Programme<br>Faculty of Science and Engineering<br><a href="mailto:msp-btr@maastrichtuniversity.nl">msp-btr@maastrichtuniversity.nl</a></div></div>
+    <div><h2>Students</h2><ul><li><a href="before-you-start.html">Before you start</a></li><li><a href="browse-projects.html">Browse projects</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rubrics.html">Grading and rubrics</a></li></ul></div>
+    <div><h2>Supervisors</h2><ul><li><a href="supervisor-role.html">Research Supervisor</a></li><li><a href="internal-advisor-role.html">Internal Advisor</a></li><li><a href="submit-project.html">Propose a project</a></li></ul></div>
+    <div><h2>Systems</h2><ul><li><a href="https://collent-fsemsp.maastrichtuniversity.nl/FSE_MSP/Account/Login?ReturnUrl=%2fFSE_MSP%2fHome%2fDashboard" target="_blank" rel="noopener">Collent</a></li><li><a href="https://canvas.maastrichtuniversity.nl/" target="_blank" rel="noopener">Canvas</a></li><li><a href="https://intranet.maastrichtuniversity.nl/en/msp-students" target="_blank" rel="noopener">MSP intranet</a></li></ul></div>
+    <p class="legal">© Maastricht University - Faculty of Science and Engineering</p>
+  </div>
+</footer>
+<script src="btr-cohorts.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

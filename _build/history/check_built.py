@@ -5,8 +5,8 @@ from collections import Counter
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-ROOT = Path(__file__).resolve().parent.parent
-for f in sorted((ROOT / "_build" / "content").glob("*.html")):
+ROOT = Path(__file__).resolve().parent.parent.parent
+for f in sorted((Path(__file__).resolve().parent / "content").glob("*.html")):
     name = "february-cohort-2027" if f.stem == "cohort-blocks" else f.stem
     raw = re.sub(r'<script type="application/json" id="meta">.*?</script>', "", f.read_text(encoding="utf-8"), flags=re.S)
     raw = re.sub(r"<script>.*?</script>", "", raw, flags=re.S)
