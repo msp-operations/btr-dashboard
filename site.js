@@ -190,14 +190,19 @@
   // ---------- due-soon banner ----------
   var banner = document.getElementById("due-banner");
   if (banner) {
+    var DETAILS = window.BTR_DETAILS || {}; // "View details" per deadline, set in btr-cohorts.js
     var lines = [];
     Object.keys(C).forEach(function (k) {
       (C[k].dates || []).forEach(function (d) {
         var n = days(d.date);
         if (d.kind !== "due" || n < 0 || n > 7) return;
         if (k !== cohort && d.id !== "rts") return; // other cohorts: only their Request to Start
+        var links = [];
+        if (DETAILS[d.id]) links.push('<a href="' + esc(DETAILS[d.id]) + '">View details</a>');
+        if (C[k].timeline) links.push('<a href="' + esc(C[k].timeline) + '">All dates</a>');
+        if (!links.length) links.push('<a href="before-you-start.html#request-to-start">All dates</a>');
         lines.push('<p><strong>' + esc(C[k].name) + ": " + esc(d.title) + "</strong> " + esc(when(n)) + ", " + esc(fmt(d.date, "long")) +
-          (d.time ? ", " + esc(d.time) : "") + '. <a href="' + esc(C[k].timeline || "before-you-start.html#request-to-start") + '">All dates</a></p>');
+          (d.time ? ", " + esc(d.time) : "") + ". " + links.join(" · ") + "</p>");
       });
     });
     if (lines.length) { banner.querySelector(".wrap").innerHTML = lines.join(""); banner.hidden = false; }

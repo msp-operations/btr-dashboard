@@ -13,6 +13,9 @@
     text   what happens (shown on the key-dates page)
   grading: the supervisors' and internal advisors' grade-submission deadlines.
 
+  BTR_DETAILS (at the bottom): where "View details" in the due-soon banner goes,
+  per deadline id. The same for every cohort, so a new cohort needs nothing here.
+
   New cohort: copy a block, change the dates, add a cohort page (copy
   february-cohort-2027.html and change data-cohort) and a key-dates page.
   Source of the dates (Dec 2026): the timeline pages and the supervisor pages
@@ -93,4 +96,12 @@ window.BTR_COHORTS = {
     ],
     grading: []
   }
+};
+
+// "View details" in the due-soon banner: the page section that explains how to submit.
+window.BTR_DETAILS = {
+  rts: "before-you-start.html#request-to-start",
+  proposal: "writing-the-proposal.html#submission",
+  thesis: "writing-the-thesis.html#submission",
+  video: "btr-video.html#submission"
 };
