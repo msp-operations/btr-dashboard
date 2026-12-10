@@ -940,4 +940,20 @@ window.BTR_PROJECTS = [
     references: ["Sloggett, J. J. (2012). Harmonia axyridis invasions: Deducing evolutionary cause and consequences. Entomological Science, 15, 261–273. https://doi.org/10.1111/j.1479-8298.2012.00519.x","Sloggett, J. J. & Zeilstra, I. (2020). Geographic variation in the habitat preference of a scarce predatory insect: evolutionary and conservation perspectives. Ecological Entomology, 45, 386–395. https://doi.org/10.1111/een.12847","Sloggett, J. J. (2021). Aphidophagous ladybirds (Coleoptera: Coccinellidae) and climate change: a review. Insect Conservation and Diversity, 14, 709–722. https://doi.org/10.1111/icad.12527"],
     dateAdded: "2026-11"
   },
+  {
+    title: "Developing Sustainable, Multifunctional Coatings from Recycled Materials",
+    supervisor: "Dr. Marina Borzova & Dr. ir. Hoss Karimi",
+    institution: "Eindhoven University of Technology",
+    location: "Eindhoven",
+    email: "m.borzova@tue.nl",
+    disciplines: ["Materials Science","Sustainability","Chemistry"],
+    types: ["Lab"],
+    description: "Explore the use of recycled mineral materials, such as recycled concrete, steel slags and waste incineration residues, in innovative coating formulations with added functions like fire resistance and thermal insulation.",
+    background: "Coatings are used everywhere in our built environment, from buildings and infrastructure to industrial materials. Besides protecting surfaces, modern coatings can provide additional functionalities, such as fire resistance, thermal insulation and sound absorption. Developing coatings with these properties is challenging, as their performance depends on many interacting factors, including material composition, particle size and processing conditions. At the same time, there is a growing need to make construction materials more sustainable by reducing the use of virgin raw materials and incorporating recycled resources. Mineral waste streams, such as recycled concrete, steel slags and waste incineration residues, could offer an interesting alternative to conventional coating ingredients: they may not only replace virgin raw materials but also contribute useful properties, such as improved fire resistance or thermal insulation.",
+    details: ["Prepare and test different coating formulations in the laboratory","Investigate how material composition influences coating properties and performance","Contribute to a broader research effort combining materials characterization (XRD, SEM-EDS-SI, XRF) and laboratory testing"],
+    methods: "Coating formulation and laboratory testing; materials characterization (XRD, SEM-EDS-SI, XRF)",
+    note: "Hands-on work with innovative materials, contributing to more sustainable construction technologies. The project takes place at Eindhoven University of Technology, in collaboration with CarbonsAI BV.",
+    references: ["Cirstea, N. F., et al. (2023). Waste glass recycling in magnesium phosphate coatings for the fire protection of steel structures. Journal of Building Engineering, 76, 107345.","Zheng, W. C., et al. (2023). Preparation and properties of silane coupling agent modified steel slag as functional filler for anti-corrosion coating. Journal of Iron and Steel Research International, 30(4), 708-716."],
+    dateAdded: "2026-12"
+  },
 ];
